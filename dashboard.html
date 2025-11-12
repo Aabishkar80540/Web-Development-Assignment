@@ -1,66 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - E-Commerce Portal</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | ShopKart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-    <nav class="navbar">
-        <a href="index.html" class="logo">MyEcom</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Product Items</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="about.html">About Us</a></li>
-            </ul>
+  <header>
+    <div class="logo">ShopKart</div>
+    <nav>
+      <a href="products.html">Products</a>
+      <a href="index.html">Logout</a>
     </nav>
+  </header>
 
-    <div class="container">
-        <h1>Your Dashboard</h1>
-        
-        <section class="dashboard-section">
-            <h2>My Orders</h2>
-            <div id="order-list-container">
-                <ul id="order-list" class="data-list">
-                    </ul>
-            </div>
-        </section>
-
-        <section class="dashboard-section">
-            <h2>My Wishlist</h2>
-            <div id="wishlist-container">
-                <ul id="wishlist" class="data-list">
-                    </ul>
-            </div>
-        </section>
-        
-        <section class="dashboard-section">
-            <h2>Comments & Reviews</h2>
-            <p>Leave a review for a recent product:</p>
-            <form id="review-form">
-                <div class="form-group">
-                    <label for="review-product">Product Name</label>
-                    <input type="text" id="review-product">
-                </div>
-                <div class="form-group">
-                    <label for="review-text">Your Review</label>
-                    <textarea id="review-text" rows="4" style="width:100%; padding:10px;"></textarea>
-                </div>
-                <button type="submit" class="btn" style="width: auto;">Submit Review</button>
-            </form>
-        </section>
-        
-        <section class="dashboard-section">
-            <h2>Customer Care & Reporting</h2>
-            <p>Have an issue with an order or the website? <a href="contact.html">Contact Support</a>.</p>
-            <p>You can also <a href="#">report an issue</a> directly.</p>
-        </section>
-        
-    </div>
-    
-    <script src="app.js"></script>
+  <section class="dashboard">
+    <h2>Your Dashboard</h2>
+    <div id="wishlist"></div>
+    <div id="orders"></div>
+  </section>
 </body>
 </html>

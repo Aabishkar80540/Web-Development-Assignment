@@ -1,196 +1,99 @@
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f4f4f4;
-    color: #333;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
 }
 
-.container {
-    max-width: 1100px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+header {
+  background: #2874f0;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
 }
 
-h1, h2 {
-    margin-bottom: 15px;
-    color: #222;
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
 }
 
-/* =================================
-   1. Navigation Menu
-   ================================= */
-.navbar {
-    background-color: #333;
-    color: #fff;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+nav a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
 }
 
-.navbar .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #fff;
-    text-decoration: none;
+nav a:hover, nav a.active {
+  text-decoration: underline;
 }
 
-.navbar .nav-links {
-    list-style: none;
-    display: flex;
-}
-
-.navbar .nav-links li {
-    margin-left: 20px;
-}
-
-.navbar .nav-links a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 1rem;
-    transition: color 0.3s ease;
-}
-
-.navbar .nav-links a:hover {
-    color: #4a90e2;
-}
-
-/* =================================
-   2. Forms (Login & Register)
-   ================================= */
-.form-container {
-    width: 100%;
-    max-width: 450px;
-    margin: 20px auto;
-    padding: 30px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 10px;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.form-group input.error {
-    border-color: #e74c3c;
-}
-
-.form-group .error-message {
-    color: #e74c3c;
-    font-size: 0.875rem;
-    margin-top: 5px;
-    display: none; /* Hidden by default */
-}
-
-.form-group input.error + .error-message {
-    display: block; /* Shown when input has .error class */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+  color: #fff;
 }
 
 .btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #fff;
-    background-color: #4a90e2;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  display: inline-block;
+  background: #2874f0;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
 }
 
-.btn:hover {
-    background-color: #357abd;
-}
-
-.form-container p {
-    margin-top: 15px;
-    text-align: center;
-}
-
-/* =================================
-   3. Dashboard & Product Styles
-   ================================= */
-.dashboard-section {
-    margin-bottom: 30px;
-}
-
-.data-list {
-    list-style: none;
-}
-
-.data-list-item {
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.data-list-item h4 {
-    margin: 0;
-    color: #4a90e2;
+.products {
+  padding: 40px;
+  background: white;
 }
 
 .product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
 }
 
 .product-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .product-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    background-color: #eee;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-.product-card-body {
-    padding: 15px;
+.product-card button {
+  background: #2874f0;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
-.product-card-body h3 {
-    margin-bottom: 10px;
+.form-section {
+  width: 400px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.product-card-body p {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #333;
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }

@@ -1,46 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - E-Commerce Portal</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | ShopKart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-    <nav class="navbar">
-        <a href="index.html" class="logo">MyEcom</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Product Items</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
-        </ul>
+  <header>
+    <div class="logo">ShopKart</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
     </nav>
+  </header>
 
-    <div class="form-container">
-        <form id="login-form">
-            <h2>Login</h2>
-            
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="text" id="email" name="email">
-                <span class="error-message">Error placeholder</span>
-            </div>
-            
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password">
-                <span class="error-message">Error placeholder</span>
-            </div>
-            
-            <button type="submit" class="btn">Login</button>
-            <p>Don't have an account? <a href="register.html">Register</a></p>
-        </form>
-    </div>
-    
-    <script src="app.js"></script>
+  <section class="form-section">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required minlength="6" />
+      <button type="submit">Login</button>
+    </form>
+    <p id="loginMessage"></p>
+  </section>
 </body>
 </html>

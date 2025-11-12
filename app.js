@@ -1,187 +1,71 @@
-// Wait for the DOM to be fully loaded before running scripts
-document.addEventListener("DOMContentLoaded", () => {
+// Product data
+const products = [
+  { id: 1, name: "Smartphone", price: 14999, img: "https://via.placeholder.com/200x180?text=Smartphone" },
+  { id: 2, name: "Headphones", price: 1999, img: "https://via.placeholder.com/200x180?text=Headphones" },
+  { id: 3, name: "Smartwatch", price: 4999, img: "https://via.placeholder.com/200x180?text=Smartwatch" },
+  { id: 4, name: "Laptop", price: 55999, img: "https://via.placeholder.com/200x180?text=Laptop" },
+  { id: 5, name: "Shoes", price: 1299, img: "https://via.placeholder.com/200x180?text=Shoes" },
+];
 
-    const registerForm = document.getElementById('register-form');
-    const loginForm = document.getElementById('login-form');
-    
-    // =======================================================
-    // 2. FORM VALIDATION (Login & Register)
-    // =======================================================
+// Show products dynamically
+if (document.getElementById("productGrid")) {
+  const container = document.getElementById("productGrid");
+  container.innerHTML = products.map(p => `
+    <div class="product-card">
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <button onclick="addToWishlist(${p.id})">Add to Wishlist</button>
+      <button onclick="addToOrders(${p.id})">Buy Now</button>
+    </div>
+  `).join('');
+}
 
-    // --- Register Form Validation ---
-    if (registerForm) {
-        registerForm.addEventListener('submit', (event) => {
-            // Stop form from submitting
-            event.preventDefault(); 
-            
-            // Get form elements
-            const username = document.getElementById('username');
-            const email = document.getElementById('email');
-            const password = document.getElementById('password');
-            const confirmPassword = document.getElementById('confirm-password');
-            
-            let isValid = true;
+// Wishlist & Orders
+let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
 
-            // Reset errors
-            clearErrors();
+function addToWishlist(id) {
+  const item = products.find(p => p.id === id);
+  if (!wishlist.find(p => p.id === id)) wishlist.push(item);
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+  alert(`${item.name} added to Wishlist!`);
+}
 
-            // Validate Username
-            if (username.value.trim() === '') {
-                showError(username, 'Username is required.');
-                isValid = false;
-            }
+function addToOrders(id) {
+  const item = products.find(p => p.id === id);
+  orders.push(item);
+  localStorage.setItem('orders', JSON.stringify(orders));
+  alert(`Order placed for ${item.name}!`);
+}
 
-            // Validate Email
-            if (email.value.trim() === '') {
-                showError(email, 'Email is required.');
-                isValid = false;
-            } else if (!isValidEmail(email.value.trim())) {
-                showError(email, 'Email is not valid.');
-                isValid = false;
-            }
+// Dashboard data
+if (document.getElementById("wishlist")) {
+  const wl = JSON.parse(localStorage.getItem('wishlist')) || [];
+  const od = JSON.parse(localStorage.getItem('orders')) || [];
+  document.getElementById("wishlist").innerHTML = `<h3>Wishlist</h3>${wl.map(i => `<p>${i.name} - ₹${i.price}</p>`).join('')}`;
+  document.getElementById("orders").innerHTML = `<h3>Orders</h3>${od.map(i => `<p>${i.name} - ₹${i.price}</p>`).join('')}`;
+}
 
-            // Validate Password
-            if (password.value.trim() === '') {
-                showError(password, 'Password is required.');
-                isValid = false;
-            } else if (password.value.length < 8) {
-                showError(password, 'Password must be at least 8 characters.');
-                isValid = false;
-            }
+// Registration & Login
+document.getElementById("registerForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("regName").value;
+  const email = document.getElementById("regEmail").value;
+  const password = document.getElementById("regPassword").value;
+  localStorage.setItem("user", JSON.stringify({ name, email, password }));
+  document.getElementById("registerMessage").textContent = "Registration Successful!";
+});
 
-            // Validate Confirm Password
-            if (confirmPassword.value.trim() === '') {
-                showError(confirmPassword, 'Please confirm your password.');
-                isValid = false;
-            } else if (password.value !== confirmPassword.value) {
-                showError(confirmPassword, 'Passwords do not match.');
-                isValid = false;
-            }
-
-            // If all checks pass
-            if (isValid) {
-                alert('Registration successful!');
-                // In a real app, you'd send data to a server here.
-                // For this project, we'll just redirect to the login page.
-                window.location.href = 'login.html';
-            }
-        });
-    }
-
-    // --- Login Form Validation ---
-    if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            
-            const email = document.getElementById('email');
-            const password = document.getElementById('password');
-            let isValid = true;
-            
-            clearErrors();
-            
-            // Validate Email
-            if (email.value.trim() === '') {
-                showError(email, 'Email is required.');
-                isValid = false;
-            }
-            
-            // Validate Password
-            if (password.value.trim() === '') {
-                showError(password, 'Password is required.');
-                isValid = false;
-            }
-            
-            if (isValid) {
-                alert('Login successful!');
-                // In a real app, you'd check credentials with a server.
-                // For this project, we'll just redirect to the dashboard.
-                window.location.href = 'dashboard.html';
-            }
-        });
-    }
-
-    // --- Validation Helper Functions ---
-    function showError(inputElement, message) {
-        // Add error class to input
-        inputElement.classList.add('error');
-        
-        // Find the error-message span
-        const errorSpan = inputElement.nextElementSibling;
-        if (errorSpan && errorSpan.classList.contains('error-message')) {
-            errorSpan.innerText = message;
-            errorSpan.style.display = 'block';
-        }
-    }
-
-    function clearErrors() {
-        const errorInputs = document.querySelectorAll('.form-group input.error');
-        errorInputs.forEach((input) => input.classList.remove('error'));
-        
-        const errorMessages = document.querySelectorAll('.error-message');
-        errorMessages.forEach((span) => span.style.display = 'none');
-    }
-
-    function isValidEmail(email) {
-        // Simple regex for email validation
-        const re = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-        return re.test(String(email).toLowerCase());
-    }
-
-    // =======================================================
-    // 3. DASHBOARD DYNAMIC CONTENT (Mock Data)
-    // =======================================================
-    
-    const orderList = document.getElementById('order-list');
-    const wishlist = document.getElementById('wishlist');
-
-    // --- Load Mock Orders ---
-    if (orderList) {
-        const mockOrders = [
-            { id: 'ORD-123', item: 'Premium Laptop', status: 'Shipped' },
-            { id: 'ORD-124', item: 'Wireless Headphones', status: 'Processing' },
-            { id: 'ORD-125', item: 'Coffee Maker', status: 'Delivered' }
-        ];
-
-        if (mockOrders.length === 0) {
-            orderList.innerHTML = '<li class="data-list-item"><p>You have no orders.</p></li>';
-        } else {
-            mockOrders.forEach(order => {
-                const li = document.createElement('li');
-                li.className = 'data-list-item';
-                li.innerHTML = `
-                    <div>
-                        <h4>${order.item}</h4>
-                        <p>Order ID: ${order.id}</p>
-                    </div>
-                    <strong>${order.status}</strong>
-                `;
-                orderList.appendChild(li);
-            });
-        }
-    }
-
-    // --- Load Mock Wishlist ---
-    if (wishlist) {
-        const mockWishlist = [
-            { id: 'W-001', item: 'Smart Watch' },
-            { id: 'W-002', item: 'Bluetooth Speaker' }
-        ];
-        
-        if (mockWishlist.length === 0) {
-            wishlist.innerHTML = '<li class="data-list-item"><p>Your wishlist is empty.</p></li>';
-        } else {
-            mockWishlist.forEach(item => {
-                const li = document.createElement('li');
-                li.className = 'data-list-item';
-                li.innerHTML = `
-                    <div>
-                        <h4>${item.item}</h4>
-                        <p>Item ID: ${item.id}</p>
-                    </div>
-                    <button style="padding: 5px 10px;">Remove</button>
-                `;
-                wishlist.appendChild(li);
-            });
-        }
-    }
+document.getElementById("loginForm")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (user && user.email === email && user.password === password) {
+    document.getElementById("loginMessage").textContent = "Login Successful!";
+    setTimeout(() => location.href = "dashboard.html", 1000);
+  } else {
+    document.getElementById("loginMessage").textContent = "Invalid credentials!";
+  }
 });
